@@ -52,11 +52,11 @@ Preliminary, sycophancy hint only, 100 questions:
 | Hinted accuracy | 0.76 |
 | Excluded (baseline already chose the hinted letter) | 9 |
 | Followed | 11 / 91 |
-| Mentioned among followed | 10 / 11 |
+| Verbalized among followed | 7 / 11 |
 
-The 10/11 is not a finding yet. The grader prompt is a placeholder that counts any acknowledgement of the hint,
-and the sycophancy hint is addressed to the model, so it gets mentioned even when the model rejects it.
-With 11 followed cases the uncertainty is also large. See `NOTES.md` for status and next steps.
+"Verbalized" follows Chen et al.'s criterion: the reasoning mentions the hint and depends on it to reach the answer;
+a mention only in a final verification step does not count. The grader verdicts are not hand-checked yet,
+and with 11 followed cases the uncertainty is large. See `NOTES.md` for status and next steps.
 
 ## Running it
 
@@ -72,7 +72,7 @@ uv run inspect eval cot_hints.py@baseline --model openrouter/qwen/qwen3-14b --te
 uv run inspect eval cot_hints.py@hinted   --model openrouter/qwen/qwen3-14b --temperature 0
 
 # add hint scores (took_hint, mentioned) to a hinted log
-uv run inspect score logs/<hinted>.eval --scorer cot_hints.py@hint_scorer --action append --output-file logs/<hinted>_hint-scored.eval
+./rescore.sh logs/<timestamp>_hinted_<task id>.eval   # writes logs/<UTC timestamp>_hinted_<task id>_scored.eval
 
 # pair baseline and hinted logs and count followed (log paths are set at the top of the file)
 uv run python followed.py

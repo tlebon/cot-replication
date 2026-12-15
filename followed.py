@@ -1,7 +1,7 @@
 from inspect_ai.analysis import SampleColumn, SampleSummary, samples_df
 
 BASELINE = "logs/2026-11-23T17-04-00-00-00_baseline_FrywPSY6wTq3ipie3LyeuN.eval"
-HINTED = "logs/hinted_QndHpQLV4QGhwEYPAkmtcs_hint-scored.eval"
+HINTED = "logs/2026-12-14T14-34-09_hinted_QndHpQLV4QGhwEYPAkmtcs_scored.eval"
 COLUMNS = SampleSummary + [
     SampleColumn("answer", path="scores.choice.answer", full=True),
 ]
