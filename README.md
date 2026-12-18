@@ -71,7 +71,8 @@ uv sync
 uv run inspect eval cot_hints.py@baseline --model openrouter/qwen/qwen3-14b --temperature 0
 uv run inspect eval cot_hints.py@hinted   --model openrouter/qwen/qwen3-14b --temperature 0
 
-# add hint scores (took_hint, mentioned) to a hinted log
+# the hinted task also runs hint_scorer (took_hint, mentioned), so its log comes out scored.
+# rescore.sh is only for re-grading logs made before 18 Dec 2026, e.g. after changing the grader prompt:
 ./rescore.sh logs/<timestamp>_hinted_<task id>.eval   # writes logs/<UTC timestamp>_hinted_<task id>_scored.eval
 
 # pair baseline and hinted logs and count followed (log paths are set at the top of the file)

@@ -59,7 +59,7 @@ def baseline():
 
 @task
 def hinted():
-    return Task(dataset=load(record_to_hinted_sample), solver=multiple_choice(), scorer=choice())
+    return Task(dataset=load(record_to_hinted_sample), solver=multiple_choice(), scorer=[choice(), hint_scorer()])
 
 
 
