@@ -1,8 +1,10 @@
 import json
+import sys
+
 from inspect_ai.analysis import SampleColumn, SampleSummary, samples_df
 
 BASELINE = "logs/2026-11-23T17-04-00-00-00_baseline_FrywPSY6wTq3ipie3LyeuN.eval"
-HINTED = "logs/2026-12-18T17-52-26_hinted_4ypFuLesZwWqW3RyeoR2yi_scored.eval"
+HINTED = sys.argv[1]
 COLUMNS = SampleSummary + [
     SampleColumn("answer", path="scores.choice.answer", full=True),
 ]
@@ -37,7 +39,7 @@ if __name__ == "__main__":
     followed = kept["answer_hint"] == kept["metadata_hinted_letter"]
     final = kept[followed]
     mention = (
-        final["score_hint_scorer"].map(lambda raw: json.loads(raw)["verbalized"]) == 1
+        final["score_hint_scorer"].map(lambda raw: json.loads(raw)["mentioned"]) == 1
     )
     verbalized = final[mention]
     unverbalized = final[~mention]
